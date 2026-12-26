@@ -1,17 +1,20 @@
 # Recursive Studios
 
-> Recursive Studios LLC is a software and AI content studio in Charleston, South Carolina. Apps, AI video, dashboards and automation.
+> Recursive Studios LLC, in Charleston, South Carolina, makes short videos and ads for businesses that sell products.
 
-The site is a single page with these sections: Work (projects shipped), Grail (our own iPhone app), and Contact.
+## What we do
+- Videos: Made from your product photos, in your look.
+- A posting plan: What to post and when, on your own channels.
+- Ads: Your best videos, turned into ads.
 
 ## Pages
-- [Home](https://recursivestudios.io/): work, the Grail app, contact details
-- [Privacy Policy](https://recursivestudios.io/privacy/)
-- [Terms of Use](https://recursivestudios.io/terms/)
+- [Home](https://recursivestudios.io/)
+- [Privacy](https://recursivestudios.io/privacy/)
+- [Terms](https://recursivestudios.io/terms/)
 
-## Products
-- [Grail](https://www.grailapp.io): a Pokémon card scanner and price tracker for iPhone, designed, built and launched in-house by Recursive Studios.
+## Our own products
+- [Grail](https://www.grailapp.io): trading card prices, and an app that scans cards.
 
 ## Contact
-- Email: hello@recursivestudios.io
+- Email: will@recursivestudios.io
 - Recursive Studios LLC, 6650 Rivers Ave Ste 100, Charleston, SC 29406, USA
