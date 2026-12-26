@@ -31,7 +31,7 @@
 (function () {
   'use strict';
   var PHI = 1.618033988749895, LNPHI = Math.log(PHI);
-  var BG = [0.020, 0.023, 0.037];   // deep space, a breath of indigo (#05060a)
+  var BG = [0.0235, 0.0, 0.0863];   // brand night (#060016)
 
   var VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 
@@ -541,7 +541,7 @@
 
   function info() {
     return { scale: scale, lite: lite || !!state.lite, stage: +state.stage || 0, width: canvas ? canvas.width : 0, height: canvas ? canvas.height : 0,
-      ready: ready, move: move, zoff: stageLook().zoff, bg: '#05060a' };
+      ready: ready, move: move, zoff: stageLook().zoff, bg: '#060016' };
   }
 
   window.Spiral = { init: init, state: state, frame: frame, resize: resize, levelAt: levelAt, info: info, warm: warm, PHI: PHI };

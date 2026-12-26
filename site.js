@@ -9,6 +9,18 @@ else {
   videos.forEach(v => play.observe(v));
 }
 
+/* Numbers slab: once, when it comes into view, the wave draws in and the digits count up. The finished state is in the page itself. */
+const slab = document.querySelector('.slab');
+if (slab && !calm) {
+  const ns = [...slab.querySelectorAll('.n i')].map(e => [e, +e.textContent]);
+  slab.classList.add('arm'); ns.forEach(([el]) => { el.textContent = 0; });
+  new IntersectionObserver((es, ob) => es.forEach(e => {
+    if (!e.isIntersecting) return; ob.disconnect(); slab.classList.add('go');
+    ns.forEach(([el, to], i) => { const t0 = performance.now() + i * 120;
+      requestAnimationFrame(function step(t) { const k = Math.min(1, Math.max(0, (t - t0) / 900)); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }); });
+  }), { threshold: .35 }).observe(slab);
+}
+
 /* The 12/19 galaxy (galaxy.js, unchanged) as one steady background: it stays put, drifts slowly, and stands still for reduced motion */
 const cv = document.getElementById('spiral');
 if (!window.Spiral?.init(cv)) throw new Error('The star background needs WebGL');
