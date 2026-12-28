@@ -98,7 +98,7 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 #work figcaption{font-size:16px;line-height:1.35;margin-top:12px;color:#cfc8e6}#work figcaption b{color:#fff;font-weight:700;display:block}
 .row{display:grid;gap:28px 12px;grid-template-columns:1fr 1fr}
 /* 1 tall films drift past, off both edges; touch never stops them */
-.belt5{display:flex;width:max-content;margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)));touch-action:pan-y pinch-zoom}
+.belt5{display:flex;width:max-content;padding-left:max(var(--pad),calc((100vw - 1296px)/2));margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)));touch-action:pan-y pinch-zoom}
 .belt5>div{display:flex;flex:none}.belt5{--h:112vw}.belt5 figure{flex:none;width:calc(var(--h)*.5625);margin-right:12px}.belt5 .sq{width:calc(var(--h)*.86)}#work .belt5 video{height:var(--h);object-fit:cover}
 @media(prefers-reduced-motion:no-preference){.belt5>div{animation:belt5 calc(var(--n)*9s) linear infinite}@keyframes belt5{to{transform:translate3d(-100%,0,0)}}}
 @media(prefers-reduced-motion:reduce){.belt5{width:auto;overflow-x:auto}.belt5>div+div{display:none}}
@@ -142,8 +142,8 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 .glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#151b45;z-index:1;box-shadow:0 0 0 3px #141834,0 0 0 8px #ebf0ff,0 0 0 11px #141834}.glass .wall{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .lens i{position:absolute;left:83%;top:83%;width:62%;height:15px;border-radius:9px;background:#e1e6f5;box-shadow:0 0 0 4px #141834;transform-origin:0 50%;transform:rotate(45deg)}
 @media(min-width:700px){.wall{grid-template-columns:repeat(6,1fr);gap:16px}.wall li{border-radius:16px}.views5{--r:min(11vw,160px);margin-bottom:88px;--m:1.7}.wall b{left:12px;bottom:12px;gap:7px;font-size:min(2.5vw,34px)}.wall svg{width:min(2.200vw,30px);height:min(2.200vw,30px)}.lens i{height:24px;border-radius:14px}}
-.sum5{max-width:none!important;color:#fff;font-size:17px;line-height:1.35;margin:0 0 18px}.sum5 b{display:block;font-weight:800;font-size:min(13vw,56px);line-height:1;letter-spacing:-.04em;margin-bottom:6px}.sum5 small{display:block;color:#cfc8e6;font-size:14px;margin-top:4px}
-@media(min-width:1000px){.sum5{font-size:22px;margin-bottom:32px}.sum5 b{font-size:clamp(72px,8vw,124px);margin-bottom:12px}.sum5 small{font-size:16px}#programmatic .head{margin-bottom:28px}}
+.sum5{max-width:none!important;color:#fff;font-size:17px;line-height:1.35;margin:0 0 18px}.sum5 b{display:block;font-weight:800;font-size:min(9.3vw,56px);line-height:1;letter-spacing:-.04em;white-space:nowrap}#programmatic .head{margin-bottom:14px}
+@media(min-width:1000px){.sum5{margin-bottom:32px}.sum5 b{font-size:clamp(72px,8vw,124px)}#programmatic .head{margin-bottom:28px}}
 .views5>.wall{position:relative;z-index:0;isolation:isolate}.lens{z-index:3}.glass .wall{z-index:0}
 .belt5>div{animation-play-state:paused}.belt5.run>div{animation-play-state:running}.hero5:after{bottom:-2px}#ai-video .head{background:none}
 /* after the fresh look: the wall dims behind the glass, ads fit a screen, shoots and phone clips get real size */

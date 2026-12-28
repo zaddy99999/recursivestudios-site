@@ -47,4 +47,4 @@ if (box && !calm) {
 }
 
 /* the film row starts with its first film when it is reached, and rests when off screen */
-document.querySelectorAll('.belt5').forEach(b => new IntersectionObserver(es => es.forEach(e => b.classList.toggle('run', e.isIntersecting)), { threshold: .15 }).observe(b));
+document.querySelectorAll('.belt5').forEach(b => new IntersectionObserver(es => es.forEach(e => b.classList.toggle('run', e.isIntersecting)), { rootMargin: '-15% 0px' }).observe(b));
