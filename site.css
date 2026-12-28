@@ -107,7 +107,7 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 #ads .lead{grid-column:1/-1;margin-inline:calc(-1*var(--pad))}#work #ads .lead img{border-radius:0}#ads .lead figcaption{padding-inline:var(--pad)}
 #ads .tall{grid-column:1/-1;order:3;width:80%;margin-left:auto}#ads figure:nth-child(4){margin-top:44px}
 /* 3 lift-off runs edge to edge and opens the section */
-#ai-video{padding-top:0!important}#ai-video .head{position:relative;z-index:1;margin-top:-96px}
+#ai-video{padding-top:0!important}#ai-video .head{position:relative;z-index:1;margin:-72px 0 40px}
 #ai-video .hero5{position:relative;margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)))}#work .hero5 video{border-radius:0;aspect-ratio:4/5;object-fit:cover}
 .hero5:after{content:"";position:absolute;inset:55% 0 -2px;background:linear-gradient(#06001600,#060016)}
 /* 4 the shoot is the picture, the product sits beside its name */
@@ -128,7 +128,7 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
   #work figcaption{font-size:18px;margin-top:14px}#work video,#work img{border-radius:18px}
   .belt5{--h:max(min(78vh,680px),27vw)}.belt5 .sq{width:calc(var(--h)*1.125)}.belt5 figure{margin-right:24px}
   #work .hero5 video,#work #games video{border-radius:0}
-  #ai-video .head{margin-top:-132px}#ai-video .row{gap:24px}
+  #ai-video .head{margin:-96px 0 72px}#ai-video .row{gap:24px}
   #work .shoot .src{width:64px}
 }
 /* the wall of posts and the magnifier (the look of the Pokemon trailer, pitch-trailer-1225/kit/proof.py) */
@@ -147,8 +147,10 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 .views5>.wall{position:relative;z-index:0;isolation:isolate}.lens{z-index:3}.glass .wall{z-index:0}
 .belt5>div{animation-play-state:paused}.belt5.run>div{animation-play-state:running}.hero5:after{bottom:-2px}#ai-video .head{background:none}
 /* after the fresh look: the wall dims behind the glass, ads fit a screen, shoots and phone clips get real size */
-.views5:has(.lens.on)>.wall li{filter:brightness(.62)}
-@media(max-width:699px){.views5{--r:76px;--m:1.65}#ai-video .row{grid-template-columns:1fr}#work #games video{aspect-ratio:4/5;object-fit:cover}}
+.views5:has(.lens.on)>.wall li img{filter:brightness(.85)}footer{align-items:center}
+@media(max-width:699px){.views5{--r:76px;--m:1.45}#work>section{padding-block:40px}#programmatic .head{margin-bottom:20px}#ai-video .row{grid-template-columns:1fr;gap:14px}
+#ads .row{gap:12px}#ads .lead{margin-inline:0}#work #ads .lead img{border-radius:14px}#ads figure:nth-child(4){margin-top:0}#ads .tall{width:100%;margin-left:0}
+#work .shoot .src{display:none}#work .shoot figcaption{display:block;font-size:14px}}
 @media(min-width:1000px){
   #work>section{padding-block:76px}#work>#ai-video{padding-top:0}
   #ads .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:48px 32px}#work #ads .row figure{margin:0;width:auto;order:0}

@@ -36,9 +36,10 @@ if (box && !calm) {
   const go = () => {
     runs.forEach(a => a.cancel()); const css = getComputedStyle(box), m = +css.getPropertyValue('--m'); lens.classList.add('on'); const r = lens.offsetWidth / 2, o = wall.getBoundingClientRect(), t = [...wall.children];
     scene.style.width = o.width + 'px';
-    const big = t.findIndex(li => /M/.test(li.querySelector('b').textContent)), wide = innerWidth >= 700, stops = (wide ? [0, 2, big, 10, 4, 7] : [0, 4, big, 3, 7, 11]).map(i => { const b = t[i].querySelector('b').getBoundingClientRect(); return [b.left - o.left + b.width / 2, b.top - o.top + b.height / 2]; });
+    const big = t.findIndex(li => /M/.test(li.querySelector('b').textContent)), wide = innerWidth >= 700, stops = (wide ? [0, 2, big, 10, 4, 7] : [0, 4, big, 3, 7]).map(i => { const b = t[i].querySelector('b').getBoundingClientRect(); return [b.left - o.left + b.width / 2, b.top - o.top + b.height / 2]; });
     const hold = stops.map((_, i) => i === 2 ? 1900 : 750), move = 620, all = hold.reduce((a, b) => a + b + move, 0), L = [], S = []; let at = 0;
-    const key = ([x, y], e) => { const k = { offset: Math.min(1, at / all), easing: e }; const lx = Math.min(Math.max(x, r), o.width - r); L.push({ ...k, transform: `translate(${lx - r}px,${y - r}px)` }); S.push({ ...k, transform: `translate(${r - x * m}px,${r - y * m}px) scale(${m})` }); };
+    const key = ([x, y], e) => { const k = { offset: Math.min(1, at / all), easing: e }; const lx = Math.min(Math.max(x, r), o.width - r), ly = Math.min(y, o.height - r * 1.7), dy = ly < y ? r * .4 : 0;   // glass and handle stay on the wall
+      L.push({ ...k, transform: `translate(${lx - r}px,${ly - r}px)` }); S.push({ ...k, transform: `translate(${r - x * m}px,${r + dy - y * m}px) scale(${m})` }); };
     stops.forEach((p, i) => { key(p, 'linear'); at += hold[i]; key(p, 'cubic-bezier(.6,0,.3,1)'); at += move; }); at = all; key(stops[0], 'linear');
     runs = [lens.animate(L, { duration: all, iterations: Infinity }), scene.animate(S, { duration: all, iterations: Infinity })]; if (!seen) runs.forEach(a => a.pause());
   };
