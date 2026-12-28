@@ -87,3 +87,72 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 }
 /* privacy, terms and page not found */
 .text{max-width:1296px;margin:0 auto;padding:clamp(40px,8vh,96px) max(5vw,20px)}.text h2{font-size:22px;margin:36px 0 10px}.text p{max-width:40em}.text p+p{margin-top:16px}.text .date{color:#cfc8e6;font-size:16px;margin:16px 0 28px}.text p a{color:#fff;overflow-wrap:anywhere;text-decoration-color:var(--violet);text-underline-offset:5px}.text .acts{margin-top:32px}
+
+/* work sections (preview, 12/28 bold pass): the work leads, headings stay quiet, each section its own scale */
+#work{padding:0;border:0;background:none}
+#work>section{position:relative;padding-block:56px;background:#060016;overflow-x:clip}#work>section+section{border-top:0}
+#work .head{margin-bottom:24px}
+#work h2{font-size:min(6.9vw,44px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+#work .head p{font-size:18px;line-height:1.4;margin-top:10px;max-width:26em;color:#fff}
+#work video,#work img{width:100%;height:auto;display:block;border-radius:14px;background:#120833}
+#work figcaption{font-size:16px;line-height:1.35;margin-top:12px;color:#cfc8e6}#work figcaption b{color:#fff;font-weight:700;display:block}
+.row{display:grid;gap:28px 12px;grid-template-columns:1fr 1fr}
+/* 1 tall films drift past, off both edges; touch never stops them */
+.belt5{display:flex;width:max-content;margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)));touch-action:pan-y pinch-zoom}
+.belt5>div{display:flex;flex:none}.belt5{--h:112vw}.belt5 figure{flex:none;width:calc(var(--h)*.5625);margin-right:12px}.belt5 .sq{width:calc(var(--h)*.86)}#work .belt5 video{height:var(--h);object-fit:cover}
+@media(prefers-reduced-motion:no-preference){.belt5>div{animation:belt5 calc(var(--n)*9s) linear infinite}@keyframes belt5{to{transform:translate3d(-100%,0,0)}}}
+@media(prefers-reduced-motion:reduce){.belt5{width:auto;overflow-x:auto}.belt5>div+div{display:none}}
+/* 2 ads: four sizes, none lined up */
+#work>#ads{background:#0f0535}
+#ads .lead{grid-column:1/-1;margin-inline:calc(-1*var(--pad))}#work #ads .lead img{border-radius:0}#ads .lead figcaption{padding-inline:var(--pad)}
+#ads .tall{grid-column:1/-1;order:3;width:80%;margin-left:auto}#ads figure:nth-child(4){margin-top:44px}
+/* 3 lift-off runs edge to edge and opens the section */
+#ai-video{padding-top:0!important}#ai-video .head{position:relative;z-index:1;margin-top:-96px}
+#ai-video .hero5{position:relative;margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)))}#work .hero5 video{border-radius:0;aspect-ratio:4/5;object-fit:cover}
+.hero5:after{content:"";position:absolute;inset:55% 0 -2px;background:linear-gradient(#06001600,#060016)}
+/* 4 the shoot is the picture, the product sits beside its name */
+#work .shoot figcaption{display:flex;gap:12px;align-items:flex-start}#work .shoot .src{width:44px;border-radius:5px;flex:none;box-shadow:0 0 0 1px #ffffff30}#work .shoot figcaption:not(:has(.src)){display:block}
+/* 5 the game runs edge to edge */
+#games .row{display:block;margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)))}#work #games video{border-radius:0}#games figcaption{padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
+@media(min-width:700px){
+  .belt5{--h:min(76vh,66vw)}.belt5 figure{margin-right:20px}#work .hero5 video{aspect-ratio:auto;height:min(92vh,62vw)}
+  #ads .row{grid-template-columns:repeat(12,1fr);gap:0 20px;align-items:start}#ads .lead{grid-column:1/8;margin:0}#work #ads .lead img{border-radius:18px}#ads .lead figcaption{padding:0}
+  #ads .tall{grid-column:8/13;order:0;width:auto;margin:120px 0 0}#ads figure:nth-child(3){grid-column:2/6;margin-top:72px}#ads figure:nth-child(4){grid-column:7/13;margin-top:40px}
+  #photo-shoots .row{grid-template-columns:repeat(4,1fr);gap:20px}
+}
+@media(min-width:1000px){
+  header nav{gap:26px}
+  #work>section{padding-block:96px}
+  #work .head{display:flex;justify-content:space-between;align-items:baseline;gap:56px;margin-bottom:40px}
+  #work h2{font-size:clamp(34px,3.3vw,50px)}#work .head p{font-size:20px;margin:0;flex:0 1 auto;max-width:none}
+  #work figcaption{font-size:18px;margin-top:14px}#work video,#work img{border-radius:18px}
+  .belt5{--h:max(min(78vh,680px),27vw)}.belt5 .sq{width:calc(var(--h)*1.125)}.belt5 figure{margin-right:24px}
+  #work .hero5 video,#work #games video{border-radius:0}
+  #ai-video .head{margin-top:-132px}#ai-video .row{gap:24px}
+  #work .shoot .src{width:64px}
+}
+/* the wall of posts and the magnifier (the look of the Pokemon trailer, pitch-trailer-1225/kit/proof.py) */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.views5{position:relative;margin-bottom:56px;--m:1.75;--r:84px}
+.wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wall li{position:relative;overflow:hidden;border-radius:10px;background:#120833}#work .wall img{aspect-ratio:9/15;object-fit:cover;border-radius:0}
+.wall li:after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(#0000,#000d)}
+.wall b{position:absolute;z-index:1;left:7px;bottom:7px;display:flex;align-items:center;gap:4px;color:#fff;font-weight:800;font-size:min(4.2vw,19px);line-height:1;letter-spacing:-.04em;text-shadow:0 0 3px #000,0 1px 2px #000}.wall svg{width:14px;height:14px;fill:#fff;flex:none;filter:drop-shadow(0 0 2px #000)}
+.lens{position:absolute;left:0;top:0;width:calc(2*var(--r));height:calc(2*var(--r));will-change:transform;pointer-events:none;display:none}.lens.on{display:block}
+.glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#151b45;z-index:1;box-shadow:0 0 0 3px #141834,0 0 0 8px #ebf0ff,0 0 0 11px #141834}.glass .wall{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.lens i{position:absolute;left:83%;top:83%;width:62%;height:15px;border-radius:9px;background:#e1e6f5;box-shadow:0 0 0 4px #141834;transform-origin:0 50%;transform:rotate(45deg)}
+@media(min-width:700px){.wall{grid-template-columns:repeat(6,1fr);gap:16px}.wall li{border-radius:16px}.views5{--r:min(11vw,160px);margin-bottom:88px;--m:1.7}.wall b{left:12px;bottom:12px;gap:7px;font-size:min(2.5vw,34px)}.wall svg{width:min(2.200vw,30px);height:min(2.200vw,30px)}.lens i{height:24px;border-radius:14px}}
+.sum5{max-width:none!important;color:#fff;font-size:17px;line-height:1.35;margin:0 0 18px}.sum5 b{display:block;font-weight:800;font-size:min(13vw,56px);line-height:1;letter-spacing:-.04em;margin-bottom:6px}.sum5 small{display:block;color:#cfc8e6;font-size:14px;margin-top:4px}
+@media(min-width:1000px){.sum5{font-size:22px;margin-bottom:32px}.sum5 b{font-size:clamp(72px,8vw,124px);margin-bottom:12px}.sum5 small{font-size:16px}#programmatic .head{margin-bottom:28px}}
+.views5>.wall{position:relative;z-index:0;isolation:isolate}.lens{z-index:3}.glass .wall{z-index:0}
+.belt5>div{animation-play-state:paused}.belt5.run>div{animation-play-state:running}.hero5:after{bottom:-2px}#ai-video .head{background:none}
+/* after the fresh look: the wall dims behind the glass, ads fit a screen, shoots and phone clips get real size */
+.views5:has(.lens.on)>.wall li{filter:brightness(.62)}
+@media(max-width:699px){.views5{--r:76px;--m:1.65}#ai-video .row{grid-template-columns:1fr}#work #games video{aspect-ratio:4/5;object-fit:cover}}
+@media(min-width:1000px){
+  #work>section{padding-block:76px}#work>#ai-video{padding-top:0}
+  #ads .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:48px 32px}#work #ads .row figure{margin:0;width:auto;order:0}
+  #work #ads figure img{width:auto;height:min(calc(100vh - 150px),760px)}#work #ads figure:nth-child(3){order:1}#work #ads figure:nth-child(4){order:2}#work #ads .tall{order:3}
+  #work #ads figure:nth-child(n+3) img{height:min(calc(74vh - 110px),570px)}
+  #photo-shoots .row{grid-template-columns:1fr 1fr;gap:56px 24px}#work .shoot .src{width:104px;border-radius:8px}
+}

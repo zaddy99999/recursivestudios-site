@@ -28,3 +28,23 @@ const place = () => { const phone = innerWidth <= 820; Object.assign(Spiral.stat
 place(); let lw = innerWidth, lh = innerHeight;
 addEventListener('resize', () => { if (innerWidth === lw && innerWidth <= 820 && Math.abs(innerHeight - lh) < 120) return; lw = innerWidth; lh = innerHeight; place(); });
 if (!calm) requestAnimationFrame(function draw(t) { Spiral.state.z = .5 + t / 1000 * .02; Spiral.frame(t / 1000); requestAnimationFrame(draw); });
+
+/* the magnifier: glides from count to count. Glass and scene move by the same easing, so only transforms change (light on a phone); it rests when off screen */
+const box = document.querySelector('.views5');
+if (box && !calm) {
+  const lens = box.querySelector('.lens'), scene = lens.querySelector('.wall'), wall = box.querySelector('.wall'); let runs = [], seen = false;
+  const go = () => {
+    runs.forEach(a => a.cancel()); const css = getComputedStyle(box), m = +css.getPropertyValue('--m'); lens.classList.add('on'); const r = lens.offsetWidth / 2, o = wall.getBoundingClientRect(), t = [...wall.children];
+    scene.style.width = o.width + 'px';
+    const big = t.findIndex(li => /M/.test(li.querySelector('b').textContent)), wide = innerWidth >= 700, stops = (wide ? [0, 2, big, 10, 4, 7] : [0, 4, big, 3, 7, 11]).map(i => { const b = t[i].querySelector('b').getBoundingClientRect(); return [b.left - o.left + b.width / 2, b.top - o.top + b.height / 2]; });
+    const hold = stops.map((_, i) => i === 2 ? 1900 : 750), move = 620, all = hold.reduce((a, b) => a + b + move, 0), L = [], S = []; let at = 0;
+    const key = ([x, y], e) => { const k = { offset: Math.min(1, at / all), easing: e }; const lx = Math.min(Math.max(x, r), o.width - r); L.push({ ...k, transform: `translate(${lx - r}px,${y - r}px)` }); S.push({ ...k, transform: `translate(${r - x * m}px,${r - y * m}px) scale(${m})` }); };
+    stops.forEach((p, i) => { key(p, 'linear'); at += hold[i]; key(p, 'cubic-bezier(.6,0,.3,1)'); at += move; }); at = all; key(stops[0], 'linear');
+    runs = [lens.animate(L, { duration: all, iterations: Infinity }), scene.animate(S, { duration: all, iterations: Infinity })]; if (!seen) runs.forEach(a => a.pause());
+  };
+  go(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; go(); } }); document.fonts.ready.then(go);
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; runs.forEach(a => seen ? a.play() : a.pause()); })).observe(box);
+}
+
+/* the film row starts with its first film when it is reached, and rests when off screen */
+document.querySelectorAll('.belt5').forEach(b => new IntersectionObserver(es => es.forEach(e => b.classList.toggle('run', e.isIntersecting)), { threshold: .15 }).observe(b));
