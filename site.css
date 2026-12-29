@@ -172,3 +172,23 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 @media(min-width:700px){#work .views6{--h:24.5vw;--r:min(10vw,170px)}.mag{top:calc(var(--h) - var(--r)*.72)}.cnt{left:14px;bottom:14px;gap:7px;font-size:26px}.cnt svg{width:24px;height:24px}.mag b{font-size:min(4.2vw,71px)}}
 @media(prefers-reduced-motion:reduce){.mag{display:none}}
 #programmatic.rise>*{opacity:1!important;transform:none!important;transition:none!important}
+
+/* 12/29 notes pass */
+.marquee{overflow:hidden}.mtrack{display:flex;gap:14px;width:max-content;font-size:var(--h);line-height:0;animation:mq 60s linear infinite;will-change:transform}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mtrack figure{position:relative!important;animation:none!important;flex:none;height:1em;margin:0;overflow:hidden;border-radius:14px;background:#120833 center/cover no-repeat}
+.mtrack img,.mtrack video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;background:none}
+.mtrack video{opacity:0;transition:opacity .35s}.mtrack video.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none}.marquee{overflow-x:auto}}
+.phones{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding-inline:20px}
+.phones figure{position:relative;width:min(230px,42vw);margin:0;overflow:hidden;border:10px solid #0a0a12;border-radius:38px;background:#000;box-shadow:0 0 0 2px #3a3a4a,0 24px 60px #000a}
+.phones figure:before{content:"";position:absolute;z-index:2;top:8px;left:50%;width:34%;height:20px;margin-left:-17%;border-radius:12px;background:#0a0a12}
+.phones img{width:100%;height:auto;display:block}
+.views6{--r:16vw;overflow:hidden}
+@media(min-width:700px){#work .views6{--r:min(7vw,120px)}}
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(720px,100%);margin-top:8px}
+#contact label{display:grid;gap:7px;font-weight:700;color:#fff}
+#contact .wide-field{grid-column:1/-1}
+#contact input,#contact textarea{font:inherit;color:#fff;background:#120833;border:1px solid var(--line);border-radius:10px;padding:13px 15px;width:100%}
+#contact button{justify-self:start;border:0;cursor:pointer;font:inherit}
+@media(max-width:640px){#contact{grid-template-columns:1fr}}

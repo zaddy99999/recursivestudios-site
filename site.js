@@ -61,3 +61,9 @@ if (v6 && !calm) {
   mag.classList.add('on'); size(); addEventListener('resize', size); document.fonts.ready.then(size);
   new IntersectionObserver(es => es.forEach(e => { cancelAnimationFrame(id); if (e.isIntersecting) { step(); size(); draw(); } })).observe(v6);
 }
+
+/* contact form: compose an email, no address displayed on the page */
+const contact=document.getElementById('contact');
+if(contact)contact.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(contact);
+const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nBusiness / website: ${d.get('business')||''}\n\n${d.get('message')}`;
+location.href='mailto:will@recursivestudios.io?subject='+encodeURIComponent('Consultation')+'&body='+encodeURIComponent(body);});
