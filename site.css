@@ -153,7 +153,7 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 .bar>div{display:flex;width:max-content;animation:bar 30s linear infinite;will-change:transform}
 .bar ul{display:flex;flex:none;margin:0;padding:0;list-style:none}.bar li{flex:none;padding-right:var(--gap)}
 .bar a{display:flex;align-items:center;gap:14px;height:calc(var(--h) + 8px);color:#fff;font-weight:700;font-size:calc(var(--h)*.54);line-height:1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.bar svg{display:block;flex:none;height:var(--h);width:auto}.bar svg.wm{height:calc(var(--h)*.72)}.bar svg.wm.two{height:var(--h)}
+.bar svg{--s:var(--h);display:block;flex:none;height:var(--s);width:calc(var(--s)*var(--r))}.bar svg.wm{--s:calc(var(--h)*.72)}.bar svg.wm.two{--s:var(--h)}
 @keyframes bar{to{transform:translateX(-25%)}}
 @media(min-width:821px){#brands{padding:64px 0 72px}.bar{--h:60px;--gap:88px;margin-top:40px}}
 @media(hover:hover){.bar:hover>div{animation-play-state:paused}}
