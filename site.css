@@ -143,7 +143,7 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 .strip figure{position:relative;flex:none;height:1em;margin:0;overflow:hidden;border-radius:10px;background:#120833 center/cover no-repeat}
 #work .strip img,#work .strip video,.strip img,.strip video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;background:none}
 .strip video{opacity:0;transition:opacity .35s}.strip video.on{opacity:1}
-@media(prefers-reduced-motion:no-preference){.strip figure{position:absolute;left:0;top:0;animation:var(--k) var(--t) linear infinite;will-change:transform}.strip .still{animation:still 7s ease-in-out infinite alternate}@keyframes still{to{transform:scale(1.05)}}}
+@media(prefers-reduced-motion:no-preference){.strip figure{position:absolute;left:0;top:0;animation:var(--k) var(--t) linear infinite;will-change:transform}}
 @media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}}
 @media(min-width:700px){.band{--h:22vw}.strip figure{border-radius:14px}}
 /* the wall section */
