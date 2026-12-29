@@ -29,26 +29,6 @@ place(); let lw = innerWidth, lh = innerHeight;
 addEventListener('resize', () => { if (innerWidth === lw && innerWidth <= 820 && Math.abs(innerHeight - lh) < 120) return; lw = innerWidth; lh = innerHeight; place(); });
 if (!calm) requestAnimationFrame(function draw(t) { Spiral.state.z = .5 + t / 1000 * .02; Spiral.frame(t / 1000); requestAnimationFrame(draw); });
 
-/* the magnifier: glides from count to count. Glass and scene move by the same easing, so only transforms change (light on a phone); it rests when off screen */
-const box = document.querySelector('.views5');
-if (box && !calm) {
-  const lens = box.querySelector('.lens'), scene = lens.querySelector('.wall'), wall = box.querySelector('.wall'); let runs = [], seen = false;
-  const go = () => {
-    runs.forEach(a => a.cancel()); const css = getComputedStyle(box), m = +css.getPropertyValue('--m'); lens.classList.add('on'); const r = lens.offsetWidth / 2, o = wall.getBoundingClientRect(), t = [...wall.children];
-    scene.style.width = o.width + 'px';
-    const big = t.findIndex(li => /M/.test(li.querySelector('b').textContent)), wide = innerWidth >= 700, stops = (wide ? [0, 2, big, 10, 4, 7] : [0, 4, big, 3, 7]).map(i => { const b = t[i].querySelector('b').getBoundingClientRect(); return [b.left - o.left + b.width / 2, b.top - o.top + b.height / 2]; });
-    const hold = stops.map((_, i) => i === 2 ? 1900 : 750), move = 620, all = hold.reduce((a, b) => a + b + move, 0), L = [], S = []; let at = 0;
-    const key = ([x, y], e) => { const k = { offset: Math.min(1, at / all), easing: e }; const lx = Math.min(Math.max(x, r), o.width - r), ly = Math.min(y, o.height - r * 1.7), dy = ly < y ? r * .4 : 0;   // glass and handle stay on the wall
-      L.push({ ...k, transform: `translate(${lx - r}px,${ly - r}px)` }); S.push({ ...k, transform: `translate(${r - x * m}px,${r + dy - y * m}px) scale(${m})` }); };
-    stops.forEach((p, i) => { key(p, 'linear'); at += hold[i]; key(p, 'cubic-bezier(.6,0,.3,1)'); at += move; }); at = all; key(stops[0], 'linear');
-    runs = [lens.animate(L, { duration: all, iterations: Infinity }), scene.animate(S, { duration: all, iterations: Infinity })]; if (!seen) runs.forEach(a => a.pause());
-  };
-  go(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; go(); } }); document.fonts.ready.then(go);
-  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; runs.forEach(a => seen ? a.play() : a.pause()); })).observe(box);
-}
-
-/* the app plays its scan while it is on screen */
-document.querySelectorAll('.grail').forEach(p => new IntersectionObserver(es => es.forEach(e => p.classList.toggle('run', e.isIntersecting)), { threshold: .3 }).observe(p));
 
 /* moving bands: the rows move by themselves in CSS. This only plays the films that are on the screen, over the stills that are already there */
 const bands = [...document.querySelectorAll('.band')];
@@ -59,4 +39,25 @@ if (bands.length) {
       if (near && i.dataset.sharp) { const s = new Image(); s.onload = () => { i.src = s.src; }; s.src = i.dataset.sharp; delete i.dataset.sharp; }
       if (v && !calm) { if (near) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); } }); }); };
   look(); setInterval(look, 300); addEventListener('scroll', look, { passive: true });
+}
+
+/* the magnifier stays in place: a bigger copy of the two rows runs behind the glass in step with them, and the count nearest the middle is written whole inside it */
+const v6 = document.querySelector('.views6');
+if (v6 && !calm) {
+  const mag = v6.querySelector('.mag'), glass = mag.firstElementChild, zoom = document.createElement('div'), big = document.createElement('b'), rows = [...v6.children].filter(e => e.classList.contains('strip'));
+  zoom.className = 'zoom'; rows.forEach(r => { const c = r.cloneNode(true); c.querySelectorAll('.cnt').forEach(x => x.remove()); c.querySelectorAll('img').forEach(x => { x.alt = ''; }); zoom.append(c); }); glass.append(zoom, big);
+  const cnts = [...rows[0].querySelectorAll('.cnt')]; let now = null, id = 0, R, cx, W;
+  const step = () => [...zoom.children].forEach((c, i) => { const to = c.querySelectorAll('figure'); rows[i].querySelectorAll('figure').forEach((f, k) => { const a = f.getAnimations()[0], b = to[k].getAnimations()[0]; if (a && b && a.startTime !== null) b.startTime = a.startTime; }); });
+  const size = () => { const o = v6.getBoundingClientRect(), g = mag.getBoundingClientRect(), m = +getComputedStyle(v6).getPropertyValue('--m'), c = cnts[0].getBoundingClientRect(); R = g.width / 2; cx = g.left + R; W = c.width;
+    zoom.style.transform = `translate(${R - (cx - o.left) * m}px,${R - (c.top + c.height / 2 - o.top) * m}px) scale(${m})`; };
+  const draw = () => {
+    let best = null, d = 1e9, pitch = rows[0].querySelector('figure').offsetWidth;
+    const at = cnts.map(c => { const b = c.getBoundingClientRect(); return [c, b.left + b.width / 2 - cx, b.width / 2]; });
+    at.forEach(([c, x, h]) => { if (Math.abs(x) < Math.abs(d)) { d = x; best = c; } const gap = Math.abs(x) - h - R - 13; c.style.opacity = Math.min(1, Math.max(0, gap / 14)); });
+    if (best !== now) { now = best; big.innerHTML = best.innerHTML; }
+    const k = Math.max(-1, Math.min(1, d / (pitch / 2))), room = Math.max(0, R * .9 - big.offsetWidth / 2); big.style.opacity = Math.min(1, (1 - Math.abs(k)) * 6); big.style.transform = `translate(-50%,-50%) translateX(${k * room}px)`;
+    id = requestAnimationFrame(draw);
+  };
+  mag.classList.add('on'); size(); addEventListener('resize', size); document.fonts.ready.then(size);
+  new IntersectionObserver(es => es.forEach(e => { cancelAnimationFrame(id); if (e.isIntersecting) { step(); size(); draw(); } })).observe(v6);
 }
