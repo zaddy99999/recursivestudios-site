@@ -122,8 +122,7 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 #work>#built{background:none;padding-block:56px 48px;overflow:clip}#built.rise>*{opacity:1!important;transform:none!important;transition:none!important}
 #work #built .band{--h:118vw;margin-inline:calc(50% - 50vw);width:100vw}#work #built .strip figure{border-radius:.065em;background-color:#f5f2eb}
 #built .wide{display:none}
-#work #built .made{margin:18px 0 0;font-size:16px;line-height:1.4;font-weight:700;color:#fff}
-@media(min-width:700px){#work>#built{padding-block:90px 80px}#work #built .band{--h:44vw}#built .near{display:none}#built .wide{display:block}#work #built .made{margin-top:26px;font-size:18px}}
+@media(min-width:700px){#work>#built{padding-block:90px 80px}#work #built .band{--h:44vw}#built .near{display:none}#built .wide{display:block}}
 
 /* brands: one plain row of logos sliding left on the page's own background. No plates behind them, ever (12/28). Four equal sets; the row moves by exactly one, so the loop has no jump */
 #brands{padding:44px 0 48px;border-top:0;background:linear-gradient(#060016c7 55%,#060016)}
@@ -151,8 +150,7 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 #work>#reel{padding:24px 0 36px!important;overflow:hidden;scroll-margin-top:0}
 #reel.rise>*{opacity:1!important;transform:none!important;transition:none!important}
 #work #reel .head{display:block;margin:0 0 16px;padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
-#work #reel .made{margin:16px 0 0;padding-inline:max(var(--pad),calc((100vw - 1296px)/2));font-size:16px;line-height:1.4;color:#cfc8e6;max-width:none}#reel .made b{color:#fff;font-weight:700}
-@media(min-width:700px){#work>#reel{padding:36px 0 56px!important}#work #reel .head{margin-bottom:28px}#work #reel .made{margin-top:24px;font-size:18px}}
+@media(min-width:700px){#work>#reel{padding:36px 0 56px!important}#work #reel .head{margin-bottom:28px}}
 #work .views5{margin-bottom:0}
 /* 3D models: one band, same tiles as the wall above it */
 #work>#models{padding:24px 0 36px!important;overflow:hidden;background:none}
