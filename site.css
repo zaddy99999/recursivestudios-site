@@ -149,15 +149,15 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 /* brands: one plain row of logos sliding left on the page's own background. No plates behind them, ever (12/28). Four equal sets; the row moves by exactly one, so the loop has no jump */
 #brands{padding:44px 0 48px;border-top:0;background:linear-gradient(#060016c7 55%,#060016)}
 #brands h2{padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
-.bar{--h:48px;--gap:52px;margin-top:32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
-.bar>div{display:flex;width:max-content;animation:bar 30s linear infinite;will-change:transform}
-.bar ul{display:flex;flex:none;margin:0;padding:0;list-style:none}.bar li{flex:none;padding-right:var(--gap)}
-.bar a{display:flex;align-items:center;gap:14px;height:calc(var(--h) + 8px);color:#fff;font-weight:700;font-size:calc(var(--h)*.54);line-height:1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.bar svg{--s:var(--h);display:block;flex:none;height:var(--s);width:calc(var(--s)*var(--r))}.bar svg.wm{--s:calc(var(--h)*.72)}.bar svg.wm.two{--s:var(--h)}
-@keyframes bar{to{transform:translateX(-25%)}}
-@media(min-width:821px){#brands{padding:64px 0 72px}.bar{--h:60px;--gap:88px;margin-top:40px}}
-@media(hover:hover){.bar:hover>div{animation-play-state:paused}}
-@media(prefers-reduced-motion:reduce){.bar{-webkit-mask:none;mask:none;padding-inline:var(--pad)}.bar>div{animation:none;width:auto;justify-content:center}.bar ul{flex:0 1 auto;flex-wrap:wrap;justify-content:center;gap:28px 48px}.bar li{padding:0}.bar ul[aria-hidden]{display:none}}
+.logobar{--h:48px;--gap:52px;margin-top:32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.logobar>div{display:flex;width:max-content;animation:logobar 30s linear infinite;will-change:transform}
+.logobar ul{display:flex;flex:none;margin:0;padding:0;list-style:none}.logobar li{flex:none;padding-right:var(--gap)}
+.logobar a{display:flex;align-items:center;gap:14px;height:calc(var(--h) + 8px);color:#fff;font-weight:700;font-size:calc(var(--h)*.54);line-height:1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.logobar svg{--s:var(--h);display:block;flex:none;height:var(--s);width:calc(var(--s)*var(--r))}.logobar svg.wm{--s:calc(var(--h)*.72)}.logobar svg.wm.two{--s:var(--h)}
+@keyframes logobar{to{transform:translateX(-25%)}}
+@media(min-width:821px){#brands{padding:64px 0 72px}.logobar{--h:60px;--gap:88px;margin-top:40px}}
+@media(hover:hover){.logobar:hover>div{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.logobar{-webkit-mask:none;mask:none;padding-inline:var(--pad)}.logobar>div{animation:none;width:auto;justify-content:center}.logobar ul{flex:0 1 auto;flex-wrap:wrap;justify-content:center;gap:28px 48px}.logobar li{padding:0}.logobar ul[aria-hidden]{display:none}}
 /* moving bands. Everything is fixed in CSS before any script or file arrives: a row's font size is its height, so every tile has a set width in em and its place in the row from the first frame.
    Each tile shows a tiny inline picture, then its small still, then its film fades in on top. One element per piece: it re-enters at the far end while out of sight, so there is no seam */
 .band{--h:62vw;overflow:hidden;touch-action:pan-y pinch-zoom}
