@@ -51,11 +51,11 @@ if (v6 && !calm) {
   const size = () => { const o = v6.getBoundingClientRect(), g = mag.getBoundingClientRect(), m = +getComputedStyle(v6).getPropertyValue('--m'), c = cnts[0].getBoundingClientRect(); R = g.width / 2; cx = g.left + R; W = c.width;
     zoom.style.transform = `translate(${R - (cx - o.left) * m}px,${R - (c.top + c.height / 2 - o.top) * m}px) scale(${m})`; };
   const draw = () => {
-    let best = null, d = 1e9, pitch = rows[0].querySelector('figure').offsetWidth;
+    let best = null, d = 1e9, pitch = rows[0].querySelector('figure').offsetWidth + rows[0].offsetHeight * .035;
     const at = cnts.map(c => { const b = c.getBoundingClientRect(); return [c, b.left + b.width / 2 - cx, b.width / 2]; });
     at.forEach(([c, x, h]) => { if (Math.abs(x) < Math.abs(d)) { d = x; best = c; } const gap = Math.abs(x) - h - R - 13; c.style.opacity = Math.min(1, Math.max(0, gap / 14)); });
     if (best !== now) { now = best; big.innerHTML = best.innerHTML; }
-    const k = Math.max(-1, Math.min(1, d / (pitch / 2))), room = Math.max(0, R * .9 - big.offsetWidth / 2); big.style.opacity = Math.min(1, (1 - Math.abs(k)) * 24); big.style.transform = `translate(-50%,-50%) translateX(${k * room}px)`;
+    const k = Math.max(-1, Math.min(1, d / (pitch / 2))), room = Math.max(0, R * .9 - big.offsetWidth / 2); big.style.transform = `translate(-50%,-50%) translateX(${k * room}px)`;
     id = requestAnimationFrame(draw);
   };
   mag.classList.add('on'); size(); addEventListener('resize', size); document.fonts.ready.then(size);
