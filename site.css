@@ -146,20 +146,18 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
   .b-duo{grid-template-columns:1fr 1fr;gap:24px;margin-top:130px}.b-duo h3{font-size:min(4vw,58px);margin-bottom:44px}.b-duo .phone{--w:min(38vw,420px)}.b-duo>div+div{margin-top:140px}
 }
 
-/* brands: five logos in orbit, each one a light. No plates behind them, ever (12/28). site.js moves them; without it they sit in a plain centred group */
-#brands{position:relative;padding:44px 0 28px;border-top:0;overflow:hidden;background:linear-gradient(#060016c7,#06001685 22%,#06001685 78%,#060016c7);touch-action:pan-y pinch-zoom}
-#brands h2{padding-inline:max(var(--pad),calc((100vw - 1296px)/2));position:relative;pointer-events:none}
-.orbit{position:relative;height:clamp(590px,166vw,700px)}
-.orbit canvas{position:absolute;inset:-90px 0 -28px;width:100%;height:calc(100% + 118px);pointer-events:none}
-.orbit ul{position:absolute;inset:0;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:40px;align-content:center;justify-content:center}
-.orbit a{--h:min(26.6vw,112px);display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;font-weight:700;font-size:21px;line-height:1.1;text-decoration:none;white-space:nowrap;text-shadow:0 0 14px #060016,0 1px 5px #060016;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.orbit svg{display:block;height:var(--h);width:auto;overflow:visible}.orbit svg.wm{height:auto;width:min(35.5vw,156px)}
-.orbit.on li{position:absolute;left:50%;top:50%;width:0;height:0}.orbit.on a{position:absolute;left:0;top:0;will-change:transform;cursor:grab}
-.orbit.on.held a{cursor:grabbing}
-@media(max-width:359px){.orbit a{font-size:18px}}
-@media(min-width:821px){#brands{padding:0}.orbit{height:clamp(640px,54vw,820px)}.orbit canvas{inset:0;height:100%}
-#brands h2{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(32px,3.4vw,50px);max-width:none;padding:0 calc(50% - 5.4em) 3%}
-.orbit a{--h:clamp(140px,13.4vw,200px);font-size:clamp(24px,2.1vw,32px);gap:18px}.orbit svg.wm{width:clamp(270px,26vw,390px)}}
+/* brands: one plain row of logos sliding left on the page's own background. No plates behind them, ever (12/28). Four equal sets; the row moves by exactly one, so the loop has no jump */
+#brands{padding:44px 0 48px;border-top:0;background:linear-gradient(#060016c7 55%,#060016)}
+#brands h2{padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
+.bar{--h:48px;--gap:52px;margin-top:32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.bar>div{display:flex;width:max-content;animation:bar 30s linear infinite;will-change:transform}
+.bar ul{display:flex;flex:none;margin:0;padding:0;list-style:none}.bar li{flex:none;padding-right:var(--gap)}
+.bar a{display:flex;align-items:center;gap:14px;height:calc(var(--h) + 8px);color:#fff;font-weight:700;font-size:calc(var(--h)*.54);line-height:1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.bar svg{display:block;flex:none;height:var(--h);width:auto}.bar svg.wm{height:calc(var(--h)*.72)}.bar svg.wm.two{height:var(--h)}
+@keyframes bar{to{transform:translateX(-25%)}}
+@media(min-width:821px){#brands{padding:64px 0 72px}.bar{--h:60px;--gap:88px;margin-top:40px}}
+@media(hover:hover){.bar:hover>div{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.bar{-webkit-mask:none;mask:none;padding-inline:var(--pad)}.bar>div{animation:none;width:auto;justify-content:center}.bar ul{flex:0 1 auto;flex-wrap:wrap;justify-content:center;gap:28px 48px}.bar li{padding:0}.bar ul[aria-hidden]{display:none}}
 /* the video wall: three rows of finished work, each sliding the other way. One element per clip, so there is no seam and no doubled video */
 #work>#reel{--g:8px;--h:max(calc((100svh - 64px - 104px - 2*var(--g))/3),44vw);padding:24px 0 40px!important;overflow:hidden}
 #work #reel .head{display:block;margin:0 0 20px;padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
