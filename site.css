@@ -192,3 +192,31 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 #contact input,#contact textarea{font:inherit;color:#fff;background:#120833;border:1px solid var(--line);border-radius:10px;padding:13px 15px;width:100%}
 #contact button{justify-self:start;border:0;cursor:pointer;font:inherit}
 @media(max-width:640px){#contact{grid-template-columns:1fr}}
+
+/* 12/29 fix pass: built phones, no magnifier, separate views, contact */
+.phones figure{width:min(230px,42vw)!important;aspect-ratio:240/521;flex:none}
+.phones img{width:100%;height:100%;object-fit:cover;display:block}
+.mag{display:none!important}
+.views6{overflow:hidden}
+.views6 figure:after{display:none!important}
+.fmt{position:absolute;z-index:2;left:10px;top:10px;padding:5px 10px;border-radius:999px;background:#060016cc;color:#fff;font-size:13px;font-weight:800;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.cnt{background:#060016d9;padding:6px 10px;border-radius:999px;text-shadow:none}
+@media(min-width:700px){.fmt{font-size:15px;left:14px;top:14px}}
+.contact-card{width:min(760px,100%);margin-top:26px;text-align:left;background:linear-gradient(160deg,#1b0a4d,#0d0530);border:1px solid #6a14fd66;border-radius:24px;padding:10px;box-shadow:0 30px 80px #0009}
+.contact-open{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:20px 22px;border-radius:16px}
+.contact-open b{display:block;font-size:clamp(22px,3.4vw,34px);letter-spacing:-.03em;line-height:1.05}
+.contact-open small{display:block;margin-top:8px;color:#cfc4ff;font-size:16px}
+.contact-plus{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#4d00ff;color:#fff;font-size:34px;line-height:1;transition:transform .35s}
+.contact-card.open .contact-plus{transform:rotate(45deg)}
+#contact{width:auto;margin:6px 12px 14px}
+#contact .chips{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+#contact .chips legend{font-weight:800;color:#fff;margin-bottom:10px}
+#contact .chips label{display:block}
+#contact .chips input{position:absolute;opacity:0;pointer-events:none}
+#contact .chips span{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid #6a14fd88;color:#e9dcff;font-weight:700;cursor:pointer}
+#contact .chips input:checked+span{background:#4d00ff;border-color:#4d00ff;color:#fff}
+#contact .chips input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+#contact input,#contact textarea{border-radius:14px;padding:15px 16px}
+#contact input:focus,#contact textarea:focus{outline:2px solid #6a14fd;border-color:transparent}
+.contact-note{grid-column:1/-1;margin:0;color:#a99ae0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.contact-plus{transition:none}}
