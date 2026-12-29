@@ -45,7 +45,7 @@ if (bands.length) {
 const v6 = document.querySelector('.views6');
 if (v6 && !calm) {
   const mag = v6.querySelector('.mag'), glass = mag.firstElementChild, zoom = document.createElement('div'), big = document.createElement('b'), rows = [...v6.children].filter(e => e.classList.contains('strip'));
-  zoom.className = 'zoom'; rows.forEach(r => { const c = r.cloneNode(true); c.querySelectorAll('.cnt').forEach(x => x.remove()); c.querySelectorAll('img').forEach(x => { x.alt = ''; }); zoom.append(c); }); glass.append(zoom, big);
+  zoom.className = 'zoom'; rows.forEach(r => { const c = r.cloneNode(true); c.querySelectorAll('.cnt,video').forEach(x => x.remove()); c.querySelectorAll('img').forEach(x => { x.alt = ''; }); zoom.append(c); }); glass.append(zoom, big);
   const cnts = [...rows[0].querySelectorAll('.cnt')]; let now = null, id = 0, R, cx, W;
   const step = () => [...zoom.children].forEach((c, i) => { const to = c.querySelectorAll('figure'); rows[i].querySelectorAll('figure').forEach((f, k) => { const a = f.getAnimations()[0], b = to[k].getAnimations()[0]; if (a && b && a.startTime !== null) b.startTime = a.startTime; }); });
   const size = () => { const o = v6.getBoundingClientRect(), g = mag.getBoundingClientRect(), m = +getComputedStyle(v6).getPropertyValue('--m'), c = cnts[0].getBoundingClientRect(); R = g.width / 2; cx = g.left + R; W = c.width;
