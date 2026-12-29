@@ -175,3 +175,8 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 #work #reel .made{margin:16px 0 0;padding-inline:max(var(--pad),calc((100vw - 1296px)/2));font-size:16px;line-height:1.4;color:#cfc8e6;max-width:none}#reel .made b{color:#fff;font-weight:700}
 @media(min-width:700px){#work>#reel{padding:36px 0 56px!important}#work #reel .head{margin-bottom:28px}#work #reel .made{margin-top:24px;font-size:18px}}
 #work .views5{margin-bottom:0}
+/* 3D models: one band, same tiles as the wall above it */
+#work>#models{padding:24px 0 36px!important;overflow:hidden;background:none}
+#models.rise>*{opacity:1!important;transform:none!important;transition:none!important}
+#work #models .head{display:block;margin:0 0 16px;padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
+@media(min-width:700px){#work>#models{padding:36px 0 56px!important}#work #models .head{margin-bottom:28px}#models .band{--h:27vw}}
