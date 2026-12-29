@@ -158,15 +158,20 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 @media(min-width:821px){#brands{padding:64px 0 72px}.bar{--h:60px;--gap:88px;margin-top:40px}}
 @media(hover:hover){.bar:hover>div{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.bar{-webkit-mask:none;mask:none;padding-inline:var(--pad)}.bar>div{animation:none;width:auto;justify-content:center}.bar ul{flex:0 1 auto;flex-wrap:wrap;justify-content:center;gap:28px 48px}.bar li{padding:0}.bar ul[aria-hidden]{display:none}}
-/* the video wall: three rows of finished work, each sliding the other way. One element per clip, so there is no seam and no doubled video */
-#work>#reel{--g:8px;--h:max(calc((100svh - 64px - 104px - 2*var(--g))/3),44vw);padding:24px 0 40px!important;overflow:hidden}
-#work #reel .head{display:block;margin:0 0 20px;padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
-#reel .strip{position:relative;display:flex;gap:var(--g);height:var(--h);touch-action:pan-y pinch-zoom;scroll-margin-top:132px}#reel .strip+.strip{margin-top:var(--g)}
-#reel figure{flex:none;height:100%;aspect-ratio:var(--a);overflow:hidden;border-radius:10px;background:#120833;contain:strict}
-#reel .strip.on{display:block}#reel .on figure{position:absolute;left:0;top:0;will-change:transform}
-#work #reel video,#work #reel img{width:100%;height:100%;object-fit:cover;border-radius:0;background:none}
-#work #reel .made{margin:20px 0 0;padding-inline:max(var(--pad),calc((100vw - 1296px)/2));font-size:16px;line-height:1.4;color:#cfc8e6;max-width:none}#reel .made b{color:#fff;font-weight:700}
-@media(prefers-reduced-motion:no-preference){#reel .still{animation:still 7s ease-in-out infinite alternate}@keyframes still{to{transform:scale(1.05)}}#reel:not(.run) .still{animation-play-state:paused}}
-@media(prefers-reduced-motion:reduce){#reel .strip{overflow-x:auto}}
-@media(min-width:700px){#work>#reel{--g:12px;--h:max(calc((100svh - 72px - 116px - 2*var(--g))/3),16vw);padding:36px 0 64px!important}#reel figure{border-radius:14px}#work #reel .head{margin-bottom:28px}#reel .strip{scroll-margin-top:184px}#work #reel .made{margin-top:28px;font-size:18px}}
+/* moving bands. Everything is fixed in CSS before any script or file arrives: a row's font size is its height, so every tile has a set width in em and its place in the row from the first frame.
+   Each tile shows a tiny inline picture, then its small still, then its film fades in on top. One element per piece: it re-enters at the far end while out of sight, so there is no seam */
+.band{--h:62vw;overflow:hidden;touch-action:pan-y pinch-zoom}
+.strip{position:relative;display:flex;gap:.035em;height:1em;font-size:var(--h);line-height:0;-webkit-text-size-adjust:none;text-size-adjust:none;overflow:hidden}.strip~.strip{margin-top:.035em}
+.strip figure{position:relative;flex:none;height:1em;margin:0;overflow:hidden;border-radius:10px;background:#120833 center/cover no-repeat}
+#work .strip img,#work .strip video,.strip img,.strip video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;background:none}
+.strip video{opacity:0;transition:opacity .35s}.strip video.on{opacity:1}
+@media(prefers-reduced-motion:no-preference){.strip figure{position:absolute;left:0;top:0;animation:var(--k) var(--t) linear infinite;will-change:transform}.strip .still{animation:still 7s ease-in-out infinite alternate}@keyframes still{to{transform:scale(1.05)}}}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}}
+@media(min-width:700px){.band{--h:22vw}.strip figure{border-radius:14px}}
+/* the wall section */
+#work>#reel{padding:24px 0 36px!important;overflow:hidden;scroll-margin-top:0}
+#reel.rise>*{opacity:1!important;transform:none!important;transition:none!important}
+#work #reel .head{display:block;margin:0 0 16px;padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
+#work #reel .made{margin:16px 0 0;padding-inline:max(var(--pad),calc((100vw - 1296px)/2));font-size:16px;line-height:1.4;color:#cfc8e6;max-width:none}#reel .made b{color:#fff;font-weight:700}
+@media(min-width:700px){#work>#reel{padding:36px 0 56px!important}#work #reel .head{margin-bottom:28px}#work #reel .made{margin-top:24px;font-size:18px}}
 #work .views5{margin-bottom:0}

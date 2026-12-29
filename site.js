@@ -1,6 +1,6 @@
 /* Light motion only: sections rise in once, clips play while on screen. The page works without this file. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const videos = document.querySelectorAll('video:not(#reel video)');
+const videos = document.querySelectorAll('video:not(.strip video)');
 if (calm) videos.forEach(v => { v.autoplay = false; v.pause(); });
 else {
   const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -50,24 +50,13 @@ if (box && !calm) {
 /* the app plays its scan while it is on screen */
 document.querySelectorAll('.grail').forEach(p => new IntersectionObserver(es => es.forEach(e => p.classList.toggle('run', e.isIntersecting)), { threshold: .3 }).observe(p));
 
-/* the video wall: every clip travels the whole row and re-enters at the far end while it is out of sight. Only clips on or near the screen load and play */
-const reel = document.getElementById('reel');
-if (reel) {
-  const strips = [...reel.querySelectorAll('.strip')], poster = v => { if (!v.poster) v.poster = v.dataset.poster; }; let runs = [], near = false, tick = 0;
-  const lay = () => {
-    const at = runs.length ? runs[0].currentTime : 0; runs.forEach(a => a.cancel()); runs = [];
-    strips.forEach((s, r) => {
-      const figs = [...s.children], g = parseFloat(getComputedStyle(s).columnGap), w = figs.map(f => f.offsetWidth), all = w.reduce((a, b) => a + b + g, 0), pad = Math.max(...w) + g, time = all / (innerWidth < 700 ? 26 : 38) * 1000, left = r % 2 === 0; let x = -w[0] * .35;
-      s.classList.add('on');
-      figs.forEach((f, i) => { const a = f.animate([{ transform: `translate3d(${left ? all - pad : -pad}px,0,0)` }, { transform: `translate3d(${left ? -pad : all - pad}px,0,0)` }], { duration: time, iterations: Infinity });
-        const k = ((x + pad) % all + all) % all / all; a.effect.updateTiming({ iterationStart: left ? (1 - k) % 1 : k }); a.currentTime = at; if (!near) a.pause(); runs.push(a); x += w[i] + g; });
-    });
-  };
-  const look = () => { const vw = innerWidth, vh = innerHeight; reel.querySelectorAll('video').forEach(v => { const b = v.getBoundingClientRect(), x = b.left < vw * 1.25 && b.right > -vw * .25, y = b.top < vh + 80 && b.bottom > -80;
-    if (x) poster(v); if (x && y) { if (v.paused) v.play().catch(e => { if (e.name !== 'AbortError') console.error('Clip did not play', e); }); } else if (!v.paused) v.pause(); }); };
-  if (calm) reel.querySelectorAll('video').forEach(poster);
-  else {
-    lay(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; strips.forEach(s => s.classList.remove('on')); lay(); } });
-    new IntersectionObserver(es => es.forEach(e => { near = e.isIntersecting; reel.classList.toggle('run', near); runs.forEach(a => near ? a.play() : a.pause()); clearInterval(tick); look(); if (near) tick = setInterval(look, 300); }), { rootMargin: '300px 0px' }).observe(reel);
-  }
+/* moving bands: the rows move by themselves in CSS. This only plays the films that are on the screen, over the stills that are already there */
+const bands = [...document.querySelectorAll('.band')];
+if (bands.length) {
+  document.querySelectorAll('.strip video').forEach(v => { v.muted = true; v.addEventListener('timeupdate', () => v.classList.add('on'), { once: true }); });
+  const look = () => { const vw = innerWidth, vh = innerHeight; bands.forEach(d => { const r = d.getBoundingClientRect(); if (r.top > vh * 1.6 || r.bottom < -vh * .4) { d.querySelectorAll('video').forEach(v => v.paused || v.pause()); return; }
+    d.querySelectorAll('figure').forEach(f => { const b = f.getBoundingClientRect(), near = b.left < vw * 1.2 && b.right > -vw * .1, v = f.querySelector('video'), i = f.querySelector('img');
+      if (near && i.dataset.sharp) { const s = new Image(); s.onload = () => { i.src = s.src; }; s.src = i.dataset.sharp; delete i.dataset.sharp; }
+      if (v && !calm) { if (near) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); } }); }); };
+  look(); setInterval(look, 300); addEventListener('scroll', look, { passive: true });
 }
