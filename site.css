@@ -82,18 +82,37 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 #work video,#work img{width:100%;height:auto;display:block;border-radius:14px;background:#120833}
 #work figcaption{font-size:16px;line-height:1.35;margin-top:12px;color:#cfc8e6}#work figcaption b{color:#fff;font-weight:700;display:block}
 .row{display:grid;gap:28px 12px;grid-template-columns:1fr 1fr}
-/* 5 the game runs edge to edge */
-#games .row{display:block;margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)))}#work #games video{border-radius:0}#games figcaption{padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
+/* 1 tall films drift past, off both edges; touch never stops them */
+.belt5{display:flex;width:max-content;padding-left:max(var(--pad),calc((100vw - 1296px)/2));margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)));touch-action:pan-y pinch-zoom}
+.belt5>div{display:flex;flex:none}.belt5{--h:112vw}.belt5 figure{flex:none;width:calc(var(--h)*.5625);margin-right:12px}.belt5 .sq{width:calc(var(--h)*.86)}#work .belt5 video{height:var(--h);object-fit:cover}
+@media(prefers-reduced-motion:no-preference){.belt5>div{animation:belt5 calc(var(--n)*9s) linear infinite}@keyframes belt5{to{transform:translate3d(-100%,0,0)}}}
+@media(prefers-reduced-motion:reduce){.belt5{width:auto;overflow-x:auto}.belt5>div+div{display:none}}
+/* 2 ads: four sizes, none lined up */
+#work>#ads{background:#0f0535}
+#ads .lead{grid-column:1/-1;margin-inline:calc(-1*var(--pad))}#work #ads .lead img{border-radius:0}#ads .lead figcaption{padding-inline:var(--pad)}
+#ads .tall{grid-column:1/-1;order:3;width:80%;margin-left:auto}#ads figure:nth-child(4){margin-top:44px}
+/* 3 lift-off runs edge to edge and opens the section */
+#ai-video{padding-top:0!important}#ai-video .head{position:relative;z-index:1;margin:-72px 0 40px}
+#ai-video .hero5{position:relative;margin-inline:calc(-1*max(var(--pad),calc((100vw - 1296px)/2)))}#work .hero5 video{border-radius:0;aspect-ratio:4/5;object-fit:cover}
+.hero5:after{content:"";position:absolute;inset:55% 0 -2px;background:linear-gradient(#06001600,#060016)}
+/* 4 the shoot is the picture, the product sits beside its name */
+#work .shoot figcaption{display:flex;gap:12px;align-items:flex-start}#work .shoot .src{width:44px;border-radius:5px;flex:none;box-shadow:0 0 0 1px #ffffff30}#work .shoot figcaption:not(:has(.src)){display:block}
+@media(min-width:700px){
+  .belt5{--h:min(76vh,66vw)}.belt5 figure{margin-right:20px}#work .hero5 video{aspect-ratio:auto;height:min(92vh,62vw)}
+  #ads .row{grid-template-columns:repeat(12,1fr);gap:0 20px;align-items:start}#ads .lead{grid-column:1/8;margin:0}#work #ads .lead img{border-radius:18px}#ads .lead figcaption{padding:0}
+  #ads .tall{grid-column:8/13;order:0;width:auto;margin:120px 0 0}#ads figure:nth-child(3){grid-column:2/6;margin-top:72px}#ads figure:nth-child(4){grid-column:7/13;margin-top:40px}
+  #photo-shoots .row{grid-template-columns:repeat(4,1fr);gap:20px}
+}
 @media(min-width:1000px){
   header nav{gap:26px}
   #work>section{padding-block:96px}
   #work .head{display:flex;justify-content:space-between;align-items:baseline;gap:56px;margin-bottom:40px}
   #work h2{font-size:clamp(34px,3.3vw,50px)}#work .head p{font-size:20px;margin:0;flex:0 1 auto;max-width:none}
   #work figcaption{font-size:18px;margin-top:14px}#work video,#work img{border-radius:18px}
-  
-  #work #games video{border-radius:0}
-  
-  
+  .belt5{--h:max(min(78vh,680px),27vw)}.belt5 .sq{width:calc(var(--h)*1.125)}.belt5 figure{margin-right:24px}
+  #work .hero5 video{border-radius:0}
+  #ai-video .head{margin:-96px 0 72px}#ai-video .row{gap:24px}
+  #work .shoot .src{width:64px}
 }
 /* the wall of posts and the magnifier (the look of the Pokemon trailer, pitch-trailer-1225/kit/proof.py) */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -109,16 +128,46 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 .sum5{max-width:none!important;color:#fff;font-size:17px;line-height:1.35;margin:0 0 18px}.sum5 b{display:block;font-weight:800;font-size:min(9.3vw,56px);line-height:1;letter-spacing:-.04em;white-space:nowrap}#programmatic .head{margin-bottom:14px}
 @media(min-width:1000px){.sum5{margin-bottom:32px}.sum5 b{font-size:clamp(72px,8vw,124px)}#programmatic .head{margin-bottom:28px}}
 .views5>.wall{position:relative;z-index:0;isolation:isolate}.lens{z-index:3}.glass .wall{z-index:0}
+.belt5>div{animation-play-state:paused}.belt5.run>div{animation-play-state:running}.hero5:after{bottom:-2px}#ai-video .head{background:none}
 /* after the fresh look: the wall dims behind the glass, ads fit a screen, shoots and phone clips get real size */
 .views5:has(.lens.on)>.wall li img{filter:brightness(.85)}footer{align-items:center}
-@media(max-width:699px){.views5{--r:76px;--m:1.45}#work>section{padding-block:40px}#programmatic .head{margin-bottom:20px}
-}
+@media(max-width:699px){.views5{--r:76px;--m:1.45}#work>section{padding-block:40px}#programmatic .head{margin-bottom:20px}#ai-video .row{grid-template-columns:1fr;gap:14px}
+#ads .row{gap:12px}#ads .lead{margin-inline:0}#work #ads .lead img{border-radius:14px}#ads figure:nth-child(4){margin-top:0}#ads .tall{width:100%;margin-left:0}
+#work .shoot .src{display:none}#work .shoot figcaption{display:block;font-size:14px}}
 @media(min-width:1000px){
-  #work>section{padding-block:76px}
-  
-  
-  
-  
+  #work>section{padding-block:76px}#work>#ai-video{padding-top:0}
+  #ads .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:48px 32px}#work #ads .row figure{margin:0;width:auto;order:0}
+  #work #ads figure img{width:auto;height:min(calc(100vh - 150px),760px)}#work #ads figure:nth-child(3){order:1}#work #ads figure:nth-child(4){order:2}#work #ads .tall{order:3}
+  #work #ads figure:nth-child(n+3) img{height:min(calc(74vh - 110px),570px)}
+  #photo-shoots .row{grid-template-columns:1fr 1fr;gap:56px 24px}#work .shoot .src{width:104px;border-radius:8px}
+}
+
+/* what we've built: products float in the star field, no boxes; names are the only words */
+#work>#built{background:none;padding-block:72px 40px;overflow:clip}#built h3{margin:0;color:#fff;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.phone{--w:min(76vw,340px);width:var(--w);margin-inline:auto;padding:calc(var(--w)*.026);border-radius:calc(var(--w)*.155);background:linear-gradient(140deg,#8d86a3,#2a2438 22%,#17121f 60%,#6f6885);box-shadow:0 40px 90px -20px #000c}
+.scr{position:relative;overflow:hidden;border-radius:calc(var(--w)*.13);aspect-ratio:720/1564;background:#f5f2eb;container-type:inline-size;transform:translateZ(0)}.phone:not(.grail) .scr{aspect-ratio:9/16;background:#000}
+#work .scr img,#work .scr video{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:none;object-fit:cover}
+#work .scr .cards{-webkit-mask:linear-gradient(#000 48%,#0000 54%);mask:linear-gradient(#000 48%,#0000 54%)}
+#work .scr .sheet{clip-path:inset(60.4% 2.8% 11.3% 2.8% round 5cqw)}#work .scr .bar{-webkit-mask:linear-gradient(#0000 90.2%,#000 90.2%),radial-gradient(circle 7.95cqw at 50% 92.07%,#000 97%,#0000);mask:linear-gradient(#0000 90.2%,#000 90.2%),radial-gradient(circle 7.95cqw at 50% 92.07%,#000 97%,#0000)}
+.beam{position:absolute;inset:0 0 auto;height:26cqw;opacity:0;background:linear-gradient(#ffd84d00,#ffd84d66);border-bottom:.8cqw solid #ffd84d}
+#work .scr .vault,#work .scr .market{transform:translateX(101%)}
+.b-app h3{font-size:13.1vw;text-align:center;margin-bottom:32px;white-space:nowrap}
+.b-wide{position:relative;margin:88px calc(-1*max(var(--pad),calc((100vw - 1296px)/2))) 0}#work .b-wide video{border-radius:0;aspect-ratio:4/5;object-fit:cover}
+.b-wide h3{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;font-size:10.2vw;text-shadow:0 2px 24px #0009}
+.b-duo{display:grid;gap:80px;margin-top:88px}.b-duo h3{font-size:7.7vw;margin-bottom:30px;text-align:center;white-space:nowrap}.b-duo .phone{--w:min(76vw,340px)}
+@media(prefers-reduced-motion:no-preference){
+  .grail .scr *{animation:11s linear infinite paused}.grail.run .scr *{animation-play-state:running}
+  .grail .scr .beam{animation-name:b-beam}.grail .scr .sheet{animation-name:b-sheet}.grail .scr .vault{animation-name:b-vault}.grail .scr .market{animation-name:b-market}
+  @keyframes b-beam{0%,3%{transform:translateY(-30cqw);opacity:0}5%{opacity:1}12%{transform:translateY(88cqw)}19%{transform:translateY(0)}21%,100%{transform:translateY(0);opacity:0}}
+  @keyframes b-sheet{0%,20%{transform:translateY(45%);animation-timing-function:cubic-bezier(.2,.9,.25,1)}26%,96%{transform:none}100%{transform:translateY(45%)}}
+  @keyframes b-vault{0%,46%{transform:translateX(101%);animation-timing-function:cubic-bezier(.3,.8,.2,1)}51%,74%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+  @keyframes b-market{0%,71%{transform:translateX(101%);opacity:1;animation-timing-function:cubic-bezier(.3,.8,.2,1)}76%,96%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+}
+@media(min-width:700px){
+  .phone{--w:min(36vw,350px)}#work>#built{padding-block:110px 90px}
+  .b-app{position:relative;display:grid;place-items:center}.b-app h3{grid-area:1/1;position:relative;z-index:2;pointer-events:none;display:flex;justify-content:space-between;width:100%;margin:0;font-size:min(8.4vw,122px)}.b-app .phone{grid-area:1/1;z-index:1}.b-app h3 span{flex:1}.b-app h3 span:first-child{text-align:right;padding-right:calc(min(18vw,175px) + 2.4vw)}.b-app h3 span:last-child{text-align:left;padding-left:calc(min(18vw,175px) + 2.4vw)}
+  .b-wide{margin-top:130px}#work .b-wide video{aspect-ratio:auto;height:min(94vh,56.25vw);border-radius:0}.b-wide h3{font-size:min(8.6vw,150px);bottom:2.6vw;left:max(var(--pad),calc((100vw - 1296px)/2))}
+  .b-duo{grid-template-columns:1fr 1fr;gap:24px;margin-top:130px}.b-duo h3{font-size:min(4vw,58px);margin-bottom:44px}.b-duo .phone{--w:min(38vw,420px)}.b-duo>div+div{margin-top:140px}
 }
 
 /* brands: five logos in orbit, each one a light. No plates behind them, ever (12/28). site.js moves them; without it they sit in a plain centred group */
@@ -135,15 +184,3 @@ footer p{max-width:none}footer nav{display:flex;gap:26px}footer a{display:inline
 @media(min-width:821px){#brands{padding:0}.orbit{height:clamp(640px,54vw,820px)}.orbit canvas{inset:0;height:100%}
 #brands h2{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(32px,3.4vw,50px);max-width:none;padding:0 calc(50% - 5.4em) 3%}
 .orbit a{--h:clamp(140px,13.4vw,200px);font-size:clamp(24px,2.1vw,32px);gap:18px}.orbit svg.wm{width:clamp(270px,26vw,390px)}}
-/* the video wall: three rows of finished work, each sliding the other way. One element per clip, so there is no seam and no doubled video */
-#work>#reel{--g:8px;--h:max(calc((100svh - 64px - 104px - 2*var(--g))/3),44vw);padding:24px 0 40px!important;overflow:hidden}
-#work #reel .head{display:block;margin:0 0 20px;padding-inline:max(var(--pad),calc((100vw - 1296px)/2))}
-#reel .strip{position:relative;display:flex;gap:var(--g);height:var(--h);touch-action:pan-y pinch-zoom;scroll-margin-top:132px}#reel .strip+.strip{margin-top:var(--g)}
-#reel figure{flex:none;height:100%;aspect-ratio:var(--a);overflow:hidden;border-radius:10px;background:#120833;contain:strict}
-#reel .strip.on{display:block}#reel .on figure{position:absolute;left:0;top:0;will-change:transform}
-#work #reel video,#work #reel img{width:100%;height:100%;object-fit:cover;border-radius:0;background:none}
-#work #reel .made{margin:20px 0 0;padding-inline:max(var(--pad),calc((100vw - 1296px)/2));font-size:16px;line-height:1.4;color:#cfc8e6;max-width:none}#reel .made b{color:#fff;font-weight:700}
-@media(prefers-reduced-motion:no-preference){#reel .still{animation:still 7s ease-in-out infinite alternate}@keyframes still{to{transform:scale(1.05)}}#reel:not(.run) .still{animation-play-state:paused}}
-@media(prefers-reduced-motion:reduce){#reel .strip{overflow-x:auto}}
-@media(min-width:700px){#work>#reel{--g:12px;--h:max(calc((100svh - 72px - 116px - 2*var(--g))/3),16vw);padding:36px 0 64px!important}#reel figure{border-radius:14px}#work #reel .head{margin-bottom:28px}#reel .strip{scroll-margin-top:184px}#work #reel .made{margin-top:28px;font-size:18px}}
-#work .views5{margin-bottom:0}

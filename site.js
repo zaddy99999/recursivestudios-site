@@ -1,6 +1,6 @@
 /* Light motion only: sections rise in once, clips play while on screen. The page works without this file. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const videos = document.querySelectorAll('video:not(#reel video)');
+const videos = document.querySelectorAll('video');
 if (calm) videos.forEach(v => { v.autoplay = false; v.pause(); });
 else {
   const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -47,6 +47,11 @@ if (box && !calm) {
   new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; runs.forEach(a => seen ? a.play() : a.pause()); })).observe(box);
 }
 
+/* the film row starts with its first film when it is reached, and rests when off screen */
+document.querySelectorAll('.belt5').forEach(b => new IntersectionObserver(es => es.forEach(e => b.classList.toggle('run', e.isIntersecting)), { rootMargin: '-15% 0px' }).observe(b));
+
+/* the app plays its scan while it is on screen */
+document.querySelectorAll('.grail').forEach(p => new IntersectionObserver(es => es.forEach(e => p.classList.toggle('run', e.isIntersecting)), { threshold: .3 }).observe(p));
 
 /* brands: the logos orbit like small suns, and the dust around them is lit by each logo's own colour and shape. Scrolling or dragging spins the system. */
 const orb = document.querySelector('.orbit');
@@ -160,26 +165,4 @@ void main(){
     orb.addEventListener('click', e => { if (moved > 8) { e.preventDefault(); moved = 0; } }, true); orb.addEventListener('dragstart', e => e.preventDefault());
   }
   as.forEach((a, i) => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hot = i; }); a.addEventListener('pointerleave', () => { hot = -1; }); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) hot = i; }); a.addEventListener('blur', () => { hot = -1; }); });
-}
-
-/* the video wall: every clip travels the whole row and re-enters at the far end while it is out of sight. Only clips on or near the screen load and play */
-const reel = document.getElementById('reel');
-if (reel) {
-  const strips = [...reel.querySelectorAll('.strip')], poster = v => { if (!v.poster) v.poster = v.dataset.poster; }; let runs = [], near = false, tick = 0;
-  const lay = () => {
-    const at = runs.length ? runs[0].currentTime : 0; runs.forEach(a => a.cancel()); runs = [];
-    strips.forEach((s, r) => {
-      const figs = [...s.children], g = parseFloat(getComputedStyle(s).columnGap), w = figs.map(f => f.offsetWidth), all = w.reduce((a, b) => a + b + g, 0), pad = Math.max(...w) + g, time = all / (innerWidth < 700 ? 26 : 38) * 1000, left = r % 2 === 0; let x = -w[0] * .35;
-      s.classList.add('on');
-      figs.forEach((f, i) => { const a = f.animate([{ transform: `translate3d(${left ? all - pad : -pad}px,0,0)` }, { transform: `translate3d(${left ? -pad : all - pad}px,0,0)` }], { duration: time, iterations: Infinity });
-        const k = ((x + pad) % all + all) % all / all; a.effect.updateTiming({ iterationStart: left ? (1 - k) % 1 : k }); a.currentTime = at; if (!near) a.pause(); runs.push(a); x += w[i] + g; });
-    });
-  };
-  const look = () => { const vw = innerWidth, vh = innerHeight; reel.querySelectorAll('video').forEach(v => { const b = v.getBoundingClientRect(), x = b.left < vw * 1.25 && b.right > -vw * .25, y = b.top < vh + 80 && b.bottom > -80;
-    if (x) poster(v); if (x && y) { if (v.paused) v.play().catch(e => { if (e.name !== 'AbortError') console.error('Clip did not play', e); }); } else if (!v.paused) v.pause(); }); };
-  if (calm) reel.querySelectorAll('video').forEach(poster);
-  else {
-    lay(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; strips.forEach(s => s.classList.remove('on')); lay(); } });
-    new IntersectionObserver(es => es.forEach(e => { near = e.isIntersecting; reel.classList.toggle('run', near); runs.forEach(a => near ? a.play() : a.pause()); clearInterval(tick); look(); if (near) tick = setInterval(look, 300); }), { rootMargin: '300px 0px' }).observe(reel);
-  }
 }
