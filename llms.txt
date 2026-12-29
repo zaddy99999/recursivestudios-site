@@ -9,10 +9,10 @@ Hundreds of millions of views across all platforms
 
 ## What we do
 - Programmatic content
-- Ads for brands
-- AI video generation
-- Product photo shoots
-- Games
+- AI video
+- Ads
+- AI images
+- 3D models
 
 ## Pages
 - [Home](https://recursivestudios.io/)
@@ -23,5 +23,6 @@ Hundreds of millions of views across all platforms
 - [Grail](https://www.grailapp.io): trading card prices, and an app that scans cards.
 
 ## Contact
+- Book a consultation: https://calendly.com/recursivestudios
 - Email: will@recursivestudios.io
 - Recursive Studios LLC
